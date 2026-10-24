@@ -1,0 +1,8 @@
+build/
+dist/
+*.dmg
+*.zip
+*.exe
+*.AppImage
+__pycache__/
+.DS_Store

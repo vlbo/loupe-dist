@@ -1,0 +1,45 @@
+name: Build and Release SQLeazy Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout distribution repo
+        uses: actions/checkout@v4
+
+      - name: Checkout core sqleazy repo
+        uses: actions/checkout@v4
+        with:
+          repository: vboyarintsev/sqleazy
+          path: sqleazy-core
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          cd sqleazy-core
+          pip install --upgrade pip
+          pip install -e ".[excel,analytics]"
+          pip install pyinstaller dmgbuild
+
+      - name: Build macOS DMG
+        run: |
+          cp SQLeazy.spec sqleazy-core/
+          cp -r assets sqleazy-core/
+          cd sqleazy-core
+          bash ../scripts/build_macos.sh
+
+      - name: Upload DMG Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SQLeazy-macOS
+          path: sqleazy-core/dist/SQLeazy.dmg
