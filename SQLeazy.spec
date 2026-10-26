@@ -31,7 +31,9 @@ hidden_imports = [
     'psycopg2',
     'pymysql',
     'trino',
-] + collect_submodules('clickhouse_connect') + collect_submodules('pyqtgraph') + collect_submodules('sqlparse') + collect_submodules('duckdb')
+    'pyarrow',
+    'pyarrow.parquet',
+] + collect_submodules('clickhouse_connect') + collect_submodules('pyqtgraph') + collect_submodules('sqlparse') + collect_submodules('duckdb') + collect_submodules('pyarrow')
 
 a = Analysis(
     ['main.py'],
