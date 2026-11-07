@@ -1,6 +1,12 @@
 # -*- mode: python ; coding: utf-8 -*-
 import os
 import sys
+
+# Ensure repository root is on sys.path so collect_submodules can discover sqleazy submodules
+spec_root = os.path.abspath(SPECPATH if 'SPECPATH' in globals() else os.getcwd())
+if spec_root not in sys.path:
+    sys.path.insert(0, spec_root)
+
 from PyInstaller.utils.hooks import collect_submodules, collect_data_files
 
 block_cipher = None
@@ -33,7 +39,7 @@ hidden_imports = [
     'trino',
     'pyarrow',
     'pyarrow.parquet',
-] + collect_submodules('clickhouse_connect') + collect_submodules('pyqtgraph') + collect_submodules('sqlparse') + collect_submodules('duckdb') + collect_submodules('pyarrow')
+] + collect_submodules('sqleazy') + collect_submodules('clickhouse_connect') + collect_submodules('pyqtgraph') + collect_submodules('sqlparse') + collect_submodules('duckdb') + collect_submodules('pyarrow')
 
 a = Analysis(
     ['main.py'],

@@ -35,6 +35,7 @@ cp -R "$DIST_DIR/assets" "$CORE_DIR/"
 cp "$DIST_DIR/SQLeazy.spec" "$CORE_DIR/"
 
 cd "$CORE_DIR"
+export PYTHONPATH="$CORE_DIR:$PYTHONPATH"
 
 # 3. Compile native macOS Cocoa helper library
 if [ -f "sqleazy/ui/macos_helper.m" ]; then
@@ -121,11 +122,17 @@ cp -f "$CORE_DIR/dist/checksums.txt" "$DIST_DIR/dist/"
 rm -rf "$DIST_DIR/dist/SQLeazy.app"
 cp -R "$CORE_DIR/dist/SQLeazy.app" "$DIST_DIR/dist/"
 
+# 11. Cleanup temporary build artifacts in core repository
+if [ "$CORE_DIR" != "$DIST_DIR" ]; then
+    echo "🧹 Cleaning up temporary build artifacts in core repository..."
+    rm -rf "$CORE_DIR/build" "$CORE_DIR/dist" "$CORE_DIR/assets" "$CORE_DIR/SQLeazy.spec" "$CORE_DIR/sqleazy/ui/macos_helper.dylib"
+fi
+
 echo ""
 echo "============================================="
 echo "🎉 Build finished successfully!"
-echo "   • .app: $CORE_DIR/dist/SQLeazy.app"
-echo "   • .dmg: $CORE_DIR/dist/SQLeazy.dmg ($DMG_SIZE)"
-echo "   • .zip: $CORE_DIR/dist/SQLeazy-macOS.zip ($ZIP_SIZE)"
+echo "   • .app: $DIST_DIR/dist/SQLeazy.app"
+echo "   • .dmg: $DIST_DIR/dist/SQLeazy.dmg ($DMG_SIZE)"
+echo "   • .zip: $DIST_DIR/dist/SQLeazy-macOS.zip ($ZIP_SIZE)"
 echo "   • dist: $DIST_DIR/dist/"
 echo "============================================="
