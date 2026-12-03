@@ -14,8 +14,7 @@ block_cipher = None
 added_files = [
     ('assets', 'assets'),
     ('sqleazy/ab_wiki', 'sqleazy/ab_wiki'),
-    ('ab_wiki', 'ab_wiki'),
-] + collect_data_files('duckdb')
+] + ([('ab_wiki', 'ab_wiki')] if os.path.exists('ab_wiki') else []) + collect_data_files('duckdb')
 
 added_binaries = [
     ('sqleazy/ui/macos_helper.dylib', 'sqleazy/ui'),
