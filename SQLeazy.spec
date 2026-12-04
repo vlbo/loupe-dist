@@ -87,6 +87,15 @@ coll = COLLECT(
     name='SQLeazy',
 )
 
+# Read the app version from the core package so the bundle metadata
+# always matches the released __version__ (spec runs from the core dir).
+import re as _re
+try:
+    with open('sqleazy/__init__.py') as _f:
+        _app_version = _re.search(r'__version__ = "([^"]+)"', _f.read()).group(1)
+except Exception:
+    _app_version = '0.0.0'
+
 app = BUNDLE(
     coll,
     name='SQLeazy.app',
@@ -97,8 +106,8 @@ app = BUNDLE(
         'CFBundleDisplayName': 'SQLeazy',
         'CFBundleGetInfoString': 'ClickHouse IDE & Analytics Lab',
         'CFBundleIdentifier': 'com.sqleazy.app',
-        'CFBundleVersion': '0.1.0',
-        'CFBundleShortVersionString': '0.1.0',
+        'CFBundleVersion': _app_version,
+        'CFBundleShortVersionString': _app_version,
         'NSHumanReadableCopyright': 'Copyright © 2026 SQLeazy',
         'NSHighResolutionCapable': True,
         'NSRequiresAquaSystemAppearance': False,
