@@ -1,19 +1,19 @@
 {
-  "tag_name": "v0.2.0",
-  "name": "SQLeazy v0.2.0",
-  "body": "## What's New\n\n- Query results now show real Date/DateTime/String values and types on older ClickHouse servers (Arrow type restoration)\n- DDL/DML statements (CREATE, DROP, ALTER, INSERT) execute correctly; schema auto-refreshes afterwards\n- Fixed app crashes on Python 3.11+ from Qt timer callbacks\n- Compatibility with pandas 3.x and newer scikit-learn\n- Startup stability with restored sessions and saved connections\n- In-app auto-update now checks the correct repository\n\n## Downloads\n\n- **SQLeazy.dmg** \u2014 installer (drag to Applications)\n- **SQLeazy-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\n3d6e26bf6913c9d5fd3bc0c4ee8426b6a3081dc9e9033b87fdff61002407de15  SQLeazy.dmg\neb8cff5d6c2f7147c8cc8285ec2f0e5aec282ace9737e5db40464de892d78ff0  SQLeazy-macOS.zip\n```\n",
-  "published_at": "2026-12-04T07:02:52Z",
-  "html_url": "https://github.com/vlbo/sqleazy-dist/releases/tag/v0.2.0",
+  "tag_name": "v0.3.0",
+  "name": "SQLeazy v0.3.0",
+  "body": "## What's New\n\n- Welcome tab with a sample A/B dataset on first run \u2014 explore SQLeazy offline, no database needed\n- 'Analyze as A/B Test' button appears right on query results that look like experiment data\n- 'Fix with AI' button in the error banner: sends the failed query and parsed error to AI Copilot for a one-click fix\n- Editor tabs are color-coded by connection (colored badge + tooltip) \u2014 never confuse prod and staging again\n- Reliability: 72 previously silent errors are now logged and diagnosable\n- Verified compatibility with ClickHouse 22.1 through latest (automated CI matrix)\n\n## Downloads\n\n- **SQLeazy.dmg** \u2014 installer (drag to Applications)\n- **SQLeazy-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\n97aea89c8838179c2d435d3a4221096e40de4be983b526f23aa1b4e2c48208bf  SQLeazy.dmg\n7d457419ee3cf05d0bb89e596afb190ef745fbff6ad75bb5da31e866e9d4c7e5  SQLeazy-macOS.zip\n```\n",
+  "published_at": "2026-12-04T10:46:35Z",
+  "html_url": "https://github.com/vlbo/sqleazy-dist/releases/tag/v0.3.0",
   "assets": [
     {
       "name": "SQLeazy-macOS.zip",
-      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.2.0/SQLeazy-macOS.zip",
-      "size": 127154793
+      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.0/SQLeazy-macOS.zip",
+      "size": 127731072
     },
     {
       "name": "SQLeazy.dmg",
-      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.2.0/SQLeazy.dmg",
-      "size": 156254931
+      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.0/SQLeazy.dmg",
+      "size": 157340431
     }
   ]
 }
