@@ -1,19 +1,19 @@
 {
-  "tag_name": "v0.3.0",
-  "name": "SQLeazy v0.3.0",
-  "body": "## What's New\n\n- Welcome tab with a sample A/B dataset on first run — explore SQLeazy offline, no database needed\n- 'Analyze as A/B Test' button appears right on query results that look like experiment data\n- 'Fix with AI' button in the error banner: sends the failed query and parsed error to AI Copilot for a one-click fix\n- Editor tabs are color-coded by connection (colored badge + tooltip) — never confuse prod and staging again\n- Reliability: 72 previously silent errors are now logged and diagnosable\n- Verified compatibility with ClickHouse 22.1 through latest (automated CI matrix)\n\n## Downloads\n\n- **SQLeazy.dmg** — installer (drag to Applications)\n- **SQLeazy-macOS.zip** — used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\n7d457419ee3cf05d0bb89e596afb190ef745fbff6ad75bb5da31e866e9d4c7e5  SQLeazy-macOS.zip\n97aea89c8838179c2d435d3a4221096e40de4be983b526f23aa1b4e2c48208bf  SQLeazy.dmg\n```",
-  "published_at": "2026-12-04T10:46:35Z",
-  "html_url": "https://github.com/vlbo/sqleazy-dist/releases/tag/v0.3.0",
+  "tag_name": "v0.3.1",
+  "name": "SQLeazy v0.3.1",
+  "body": "## What's New\n\n- CRITICAL FIX: over-the-air update no longer breaks the app \u2014 the updater now preserves executable permissions and code signature when unpacking the update (previously macOS refused to launch the updated app)\n- Checksum verification now matches the correct artifact\nIMPORTANT: because the updater inside 0.3.0 is the broken one, please install 0.3.1 manually from the DMG one last time. Over-the-air updates work normally from 0.3.1 onward.\n\n## Downloads\n\n- **SQLeazy.dmg** \u2014 installer (drag to Applications)\n- **SQLeazy-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\neac73c58a9994a17df26a7dc19b6374f382ab9f8348865c3c5e09a71c0ea7f2d  SQLeazy-macOS.zip\n01575279e18a8a6df43717e1ed7d9f9f03566e27a767b8dd7c2f6c97ea06327a  SQLeazy.dmg\n```\n",
+  "published_at": "2026-12-04T14:38:33Z",
+  "html_url": "https://github.com/vlbo/sqleazy-dist/releases/tag/v0.3.1",
   "assets": [
     {
       "name": "SQLeazy-macOS.zip",
-      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.0/SQLeazy-macOS.zip",
-      "size": 127731072
+      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.1/SQLeazy-macOS.zip",
+      "size": 127732337
     },
     {
       "name": "SQLeazy.dmg",
-      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.0/SQLeazy.dmg",
-      "size": 157340431
+      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.1/SQLeazy.dmg",
+      "size": 158981082
     }
   ]
 }
