@@ -1,19 +1,19 @@
 {
-  "tag_name": "v0.3.1",
-  "name": "SQLeazy v0.3.1",
-  "body": "## What's New\n\n- CRITICAL FIX: over-the-air update no longer breaks the app \u2014 the updater now preserves executable permissions and code signature when unpacking the update (previously macOS refused to launch the updated app)\n- Checksum verification now matches the correct artifact\nIMPORTANT: because the updater inside 0.3.0 is the broken one, please install 0.3.1 manually from the DMG one last time. Over-the-air updates work normally from 0.3.1 onward.\n\n## Downloads\n\n- **SQLeazy.dmg** \u2014 installer (drag to Applications)\n- **SQLeazy-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\neac73c58a9994a17df26a7dc19b6374f382ab9f8348865c3c5e09a71c0ea7f2d  SQLeazy-macOS.zip\n01575279e18a8a6df43717e1ed7d9f9f03566e27a767b8dd7c2f6c97ea06327a  SQLeazy.dmg\n```\n",
-  "published_at": "2026-12-04T14:38:33Z",
-  "html_url": "https://github.com/vlbo/sqleazy-dist/releases/tag/v0.3.1",
+  "tag_name": "v0.3.2",
+  "name": "SQLeazy v0.3.2",
+  "body": "## What's New\n\n- Removed the floating 'Analyze as A/B Test' popup: the button now lives permanently in the results toolbar\n- Includes the v0.3.1 updater fix \u2014 this update installs over the air\n\n## Downloads\n\n- **SQLeazy.dmg** \u2014 installer (drag to Applications)\n- **SQLeazy-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\n9b182ef2f3e9a262c3b059644795524be4af7ed09cff17477891c9432ffdae6a  SQLeazy-macOS.zip\nca6b432c556204847bb0a85f3b58454957a4028c57a51b9e9e158af11ad3444c  SQLeazy.dmg\n```\n",
+  "published_at": "2026-12-05T13:38:46Z",
+  "html_url": "https://github.com/vlbo/sqleazy-dist/releases/tag/v0.3.2",
   "assets": [
     {
       "name": "SQLeazy-macOS.zip",
-      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.1/SQLeazy-macOS.zip",
-      "size": 127732337
+      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.2/SQLeazy-macOS.zip",
+      "size": 127732263
     },
     {
       "name": "SQLeazy.dmg",
-      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.1/SQLeazy.dmg",
-      "size": 158981082
+      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.2/SQLeazy.dmg",
+      "size": 159488834
     }
   ]
 }
