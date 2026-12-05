@@ -23,15 +23,15 @@ jobs:
       - name: Checkout packaging repo
         uses: actions/checkout@v4
         with:
-          path: sqleazy-dist
+          path: loupe-dist
 
       - name: Checkout core repo at ${{ inputs.version }}
         uses: actions/checkout@v4
         with:
-          repository: vlbo/sqleazy
+          repository: vlbo/loupe
           ref: ${{ inputs.version }}
           token: ${{ secrets.CORE_PAT }}
-          path: sqleazy
+          path: loupe
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -39,39 +39,39 @@ jobs:
           python-version: "3.9"
 
       - name: Install dependencies
-        working-directory: sqleazy
+        working-directory: loupe
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[excel,analytics]"
           pip install pyinstaller
 
       - name: Build Intel app
-        run: bash sqleazy-dist/scripts/build_macos.sh "$PWD/sqleazy"
+        run: bash loupe-dist/scripts/build_macos.sh "$PWD/loupe"
 
       - name: Verify architecture and rename artifacts
-        working-directory: sqleazy-dist/dist
+        working-directory: loupe-dist/dist
         run: |
-          file SQLeazy.app/Contents/MacOS/SQLeazy
-          file SQLeazy.app/Contents/MacOS/SQLeazy | grep -q x86_64 || { echo "❌ Not an x86_64 build!"; exit 1; }
-          mv SQLeazy-macOS.zip SQLeazy-macOS-Intel.zip
-          mv SQLeazy.dmg SQLeazy-Intel.dmg
-          shasum -a 256 SQLeazy-Intel.dmg SQLeazy-macOS-Intel.zip > checksums-intel.txt
+          file Loupe.app/Contents/MacOS/Loupe
+          file Loupe.app/Contents/MacOS/Loupe | grep -q x86_64 || { echo "❌ Not an x86_64 build!"; exit 1; }
+          mv Loupe-macOS.zip Loupe-macOS-Intel.zip
+          mv Loupe.dmg Loupe-Intel.dmg
+          shasum -a 256 Loupe-Intel.dmg Loupe-macOS-Intel.zip > checksums-intel.txt
           cat checksums-intel.txt
 
       - name: Upload Intel assets to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        working-directory: sqleazy-dist/dist
+        working-directory: loupe-dist/dist
         run: |
           gh release upload "${{ inputs.version }}" \
-            SQLeazy-Intel.dmg SQLeazy-macOS-Intel.zip checksums-intel.txt \
-            --repo vlbo/sqleazy-dist --clobber
+            Loupe-Intel.dmg Loupe-macOS-Intel.zip checksums-intel.txt \
+            --repo vlbo/loupe-dist --clobber
 
       - name: Append Intel checksums to the release notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        working-directory: sqleazy-dist/dist
+        working-directory: loupe-dist/dist
         run: |
-          BODY=$(gh release view "${{ inputs.version }}" --repo vlbo/sqleazy-dist --json body -q .body)
+          BODY=$(gh release view "${{ inputs.version }}" --repo vlbo/loupe-dist --json body -q .body)
           printf '%s\n\nIntel (x86_64):\n\n```\n%s\n```\n' "$BODY" "$(cat checksums-intel.txt)" > notes.md
-          gh release edit "${{ inputs.version }}" --repo vlbo/sqleazy-dist --notes-file notes.md
+          gh release edit "${{ inputs.version }}" --repo vlbo/loupe-dist --notes-file notes.md

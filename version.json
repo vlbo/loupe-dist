@@ -1,18 +1,18 @@
 {
   "tag_name": "v0.3.2",
-  "name": "SQLeazy v0.3.2",
-  "body": "## What's New\n\n- Removed the floating 'Analyze as A/B Test' popup: the button now lives permanently in the results toolbar\n- Includes the v0.3.1 updater fix \u2014 this update installs over the air\n\n## Downloads\n\n- **SQLeazy.dmg** \u2014 installer (drag to Applications)\n- **SQLeazy-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\n9b182ef2f3e9a262c3b059644795524be4af7ed09cff17477891c9432ffdae6a  SQLeazy-macOS.zip\nca6b432c556204847bb0a85f3b58454957a4028c57a51b9e9e158af11ad3444c  SQLeazy.dmg\n```\n",
+  "name": "Loupe v0.3.2",
+  "body": "## What's New\n\n- Removed the floating 'Analyze as A/B Test' popup: the button now lives permanently in the results toolbar\n- Includes the v0.3.1 updater fix \u2014 this update installs over the air\n\n## Downloads\n\n- **Loupe.dmg** \u2014 installer (drag to Applications)\n- **Loupe-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\n9b182ef2f3e9a262c3b059644795524be4af7ed09cff17477891c9432ffdae6a  Loupe-macOS.zip\nca6b432c556204847bb0a85f3b58454957a4028c57a51b9e9e158af11ad3444c  Loupe.dmg\n```\n",
   "published_at": "2026-12-05T13:38:46Z",
-  "html_url": "https://github.com/vlbo/sqleazy-dist/releases/tag/v0.3.2",
+  "html_url": "https://github.com/vlbo/loupe-dist/releases/tag/v0.3.2",
   "assets": [
     {
-      "name": "SQLeazy-macOS.zip",
-      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.2/SQLeazy-macOS.zip",
+      "name": "Loupe-macOS.zip",
+      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.3.2/Loupe-macOS.zip",
       "size": 127732263
     },
     {
-      "name": "SQLeazy.dmg",
-      "browser_download_url": "https://github.com/vlbo/sqleazy-dist/releases/download/v0.3.2/SQLeazy.dmg",
+      "name": "Loupe.dmg",
+      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.3.2/Loupe.dmg",
       "size": 159488834
     }
   ]

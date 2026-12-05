@@ -2,7 +2,7 @@
 import os
 import sys
 
-# Ensure repository root is on sys.path so collect_submodules can discover sqleazy submodules
+# Ensure repository root is on sys.path so collect_submodules can discover loupe submodules
 spec_root = os.path.abspath(SPECPATH if 'SPECPATH' in globals() else os.getcwd())
 if spec_root not in sys.path:
     sys.path.insert(0, spec_root)
@@ -13,12 +13,12 @@ block_cipher = None
 
 added_files = [
     ('assets', 'assets'),
-    ('sqleazy/ab_wiki', 'sqleazy/ab_wiki'),
+    ('loupe/ab_wiki', 'loupe/ab_wiki'),
 ] + ([('ab_wiki', 'ab_wiki')] if os.path.exists('ab_wiki') else []) + collect_data_files('duckdb')
 
 added_binaries = [
-    ('sqleazy/ui/macos_helper.dylib', 'sqleazy/ui'),
-] if os.path.exists('sqleazy/ui/macos_helper.dylib') else []
+    ('loupe/ui/macos_helper.dylib', 'loupe/ui'),
+] if os.path.exists('loupe/ui/macos_helper.dylib') else []
 
 hidden_imports = [
     'PyQt5',
@@ -38,7 +38,7 @@ hidden_imports = [
     'trino',
     'pyarrow',
     'pyarrow.parquet',
-] + collect_submodules('sqleazy') + collect_submodules('clickhouse_connect') + collect_submodules('pyqtgraph') + collect_submodules('sqlparse') + collect_submodules('duckdb') + collect_submodules('pyarrow')
+] + collect_submodules('loupe') + collect_submodules('clickhouse_connect') + collect_submodules('pyqtgraph') + collect_submodules('sqlparse') + collect_submodules('duckdb') + collect_submodules('pyarrow')
 
 a = Analysis(
     ['main.py'],
@@ -63,7 +63,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='SQLeazy',
+    name='Loupe',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -84,31 +84,31 @@ coll = COLLECT(
     strip=False,
     upx=True,
     upx_exclude=[],
-    name='SQLeazy',
+    name='Loupe',
 )
 
 # Read the app version from the core package so the bundle metadata
 # always matches the released __version__ (spec runs from the core dir).
 import re as _re
 try:
-    with open('sqleazy/__init__.py') as _f:
+    with open('loupe/__init__.py') as _f:
         _app_version = _re.search(r'__version__ = "([^"]+)"', _f.read()).group(1)
 except Exception:
     _app_version = '0.0.0'
 
 app = BUNDLE(
     coll,
-    name='SQLeazy.app',
-    icon='assets/SQLeazy.icns',
-    bundle_identifier='com.sqleazy.app',
+    name='Loupe.app',
+    icon='assets/Loupe.icns',
+    bundle_identifier='com.loupe.app',
     info_plist={
-        'CFBundleName': 'SQLeazy',
-        'CFBundleDisplayName': 'SQLeazy',
+        'CFBundleName': 'Loupe',
+        'CFBundleDisplayName': 'Loupe',
         'CFBundleGetInfoString': 'ClickHouse IDE & Analytics Lab',
-        'CFBundleIdentifier': 'com.sqleazy.app',
+        'CFBundleIdentifier': 'com.loupe.app',
         'CFBundleVersion': _app_version,
         'CFBundleShortVersionString': _app_version,
-        'NSHumanReadableCopyright': 'Copyright © 2026 SQLeazy',
+        'NSHumanReadableCopyright': 'Copyright © 2026 Loupe',
         'NSHighResolutionCapable': True,
         'NSRequiresAquaSystemAppearance': False,
         'LSApplicationCategoryType': 'public.app-category.developer-tools',

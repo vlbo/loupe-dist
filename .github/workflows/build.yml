@@ -1,4 +1,4 @@
-name: Build and Release SQLeazy Packages
+name: Build and Release Loupe Packages
 
 on:
   push:
@@ -15,11 +15,11 @@ jobs:
       - name: Checkout distribution repo
         uses: actions/checkout@v4
 
-      - name: Checkout core sqleazy repo
+      - name: Checkout core loupe repo
         uses: actions/checkout@v4
         with:
-          repository: vboyarintsev/sqleazy
-          path: sqleazy-core
+          repository: vboyarintsev/loupe
+          path: loupe-core
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -28,39 +28,39 @@ jobs:
 
       - name: Install dependencies
         run: |
-          cd sqleazy-core
+          cd loupe-core
           pip install --upgrade pip
           pip install -e ".[excel,analytics]"
           pip install pyinstaller dmgbuild
 
       - name: Build macOS Application Bundle & DMG
         run: |
-          cp SQLeazy.spec sqleazy-core/
-          cp -r assets sqleazy-core/
-          cd sqleazy-core
+          cp Loupe.spec loupe-core/
+          cp -r assets loupe-core/
+          cd loupe-core
           bash ../scripts/build_macos.sh
-          # Create zip archive of SQLeazy.app for seamless in-app auto updates
+          # Create zip archive of Loupe.app for seamless in-app auto updates
           cd dist
-          zip -r -y SQLeazy-macOS.zip SQLeazy.app
-          shasum -a 256 SQLeazy-macOS.zip SQLeazy.dmg > checksums.txt
+          zip -r -y Loupe-macOS.zip Loupe.app
+          shasum -a 256 Loupe-macOS.zip Loupe.dmg > checksums.txt
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: SQLeazy-macOS-Release
+          name: Loupe-macOS-Release
           path: |
-            sqleazy-core/dist/SQLeazy.dmg
-            sqleazy-core/dist/SQLeazy-macOS.zip
-            sqleazy-core/dist/checksums.txt
+            loupe-core/dist/Loupe.dmg
+            loupe-core/dist/Loupe-macOS.zip
+            loupe-core/dist/checksums.txt
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            sqleazy-core/dist/SQLeazy.dmg
-            sqleazy-core/dist/SQLeazy-macOS.zip
-            sqleazy-core/dist/checksums.txt
+            loupe-core/dist/Loupe.dmg
+            loupe-core/dist/Loupe-macOS.zip
+            loupe-core/dist/checksums.txt
           generate_release_notes: true
           draft: false
           prerelease: false
