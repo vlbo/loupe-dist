@@ -127,6 +127,14 @@ gh release create "$TAG" \
     "$DMG" "$ZIP" "$SUMS"
 rm -f "$NOTES_FILE"
 
+# Trigger the Intel (x86_64) build on GitHub Actions; it attaches
+# SQLeazy-macOS-Intel.zip / SQLeazy-Intel.dmg to this release (~15-20 min).
+if gh workflow run build-macos-intel.yml --repo "$REPO_SLUG" -f version="$TAG" 2>/dev/null; then
+    echo "✓ Intel (x86_64) build triggered on GitHub Actions"
+else
+    echo "⚠ Could not trigger the Intel build workflow (run it manually: gh workflow run build-macos-intel.yml -f version=$TAG)"
+fi
+
 echo ""
 echo "============================================="
 echo "🎉 Release $TAG published!"
