@@ -1,19 +1,19 @@
 {
-  "tag_name": "v0.4.0",
-  "name": "Loupe v0.4.0",
-  "body": "## What's New\n\n- The app is now called Loupe (formerly SQLeazy) \u2014 same product, new name\n- Your settings, connections and history migrate automatically on first launch\n- Dual-architecture release: Apple Silicon and Intel builds included\n\n## Downloads\n\n- **Loupe.dmg** \u2014 installer (drag to Applications)\n- **Loupe-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\n19d812ed648d6b80a78e8620527abefc50b96fcdb16a1c32030550341f5494b1  Loupe-macOS.zip\nd9ccaa87a7718ca23bf03c58884323a6dd60bea5a0d77ab38e853480992aaa36  Loupe.dmg\n```\n",
-  "published_at": "2026-12-05T16:55:34Z",
-  "html_url": "https://github.com/vlbo/loupe-dist/releases/tag/v0.4.0",
+  "tag_name": "v0.4.1",
+  "name": "Loupe v0.4.1",
+  "body": "## What's New\n\n- New: quick feature tour \u2014 pops up during your first two launches and lives permanently under the '? FAQ' button in the status bar (next to UTF-8)\n\n## Downloads\n\n- **Loupe.dmg** \u2014 installer (drag to Applications)\n- **Loupe-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\nf2b02af8115699d18b3503fdbb8727817c5f4bd60ac7cf718ddef6491c13af82  Loupe-macOS.zip\n3288091b1df23572b6dced6ef6fbfbc3615851634c26a38dd712f5336e66339f  Loupe.dmg\n```\n",
+  "published_at": "2026-12-05T18:24:25Z",
+  "html_url": "https://github.com/vlbo/loupe-dist/releases/tag/v0.4.1",
   "assets": [
     {
       "name": "Loupe-macOS.zip",
-      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.4.0/Loupe-macOS.zip",
-      "size": 136919859
+      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.4.1/Loupe-macOS.zip",
+      "size": 136922721
     },
     {
       "name": "Loupe.dmg",
-      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.4.0/Loupe.dmg",
-      "size": 170795877
+      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.4.1/Loupe.dmg",
+      "size": 170790195
     }
   ]
 }
