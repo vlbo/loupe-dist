@@ -13,6 +13,9 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: write
+
 jobs:
   build-intel:
     runs-on: macos-15-intel  # Intel x86_64 runner
