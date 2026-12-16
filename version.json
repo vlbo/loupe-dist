@@ -1,19 +1,19 @@
 {
-  "tag_name": "v0.5.0",
-  "name": "Loupe v0.5.0",
-  "body": "## What's New\n\n- New: ITS (Before/After) Studio \u2014 test hypotheses on a single time series without a control group (segmented HAC regression, ETS counterfactual, ML + conformal intervals, auto-cutoff with sensitivity checks)\n- Open via Tools \u2192 ITS / Before\u2013After Studio or the ITS (Before/After) tab next to Experiment\n\n## Downloads\n\n- **Loupe.dmg** \u2014 installer (drag to Applications)\n- **Loupe-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\n4dd51a39f2448fd4eb2b3c22985edf7cc348d3b2c288dc891139e688fc8d5177  Loupe-macOS.zip\n82969e7b86de322f5d336afbaee9822f42bee0d8e80f78e7a990043de822fdba  Loupe.dmg\n```\n",
-  "published_at": "2026-12-16T10:59:40Z",
-  "html_url": "https://github.com/vlbo/loupe-dist/releases/tag/v0.5.0",
+  "tag_name": "v0.6.0",
+  "name": "Loupe v0.6.0",
+  "body": "## What's New\n\n- New: A/A Test & Splitter Diagnostics \u2014 re-randomized A/A p-value uniformity + FPR, pre-experiment baseline balance (SMD + BH-FDR), hash-bucket uniformity audit with ClickHouse SQL, and split-half MDE stability\n- Open via Tools \u2192 A/A Test & Splitter Diagnostics or the A/A & Splitter tab\n\n## Downloads\n\n- **Loupe.dmg** \u2014 installer (drag to Applications)\n- **Loupe-macOS.zip** \u2014 used by in-app auto-update\n\n## SHA-256 Checksums\n\n```\n80c78a0a804ecb0566abab4c924085634a0e929c49cc5b08d2400a47b3b73506  Loupe-macOS.zip\n82b7acd313d145fec7c39f3049975553ca36bceef29783b64a9d5dd007f8d8fc  Loupe.dmg\n```\n",
+  "published_at": "2026-12-16T11:28:02Z",
+  "html_url": "https://github.com/vlbo/loupe-dist/releases/tag/v0.6.0",
   "assets": [
     {
       "name": "Loupe-macOS.zip",
-      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.5.0/Loupe-macOS.zip",
-      "size": 137733612
+      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.6.0/Loupe-macOS.zip",
+      "size": 137745975
     },
     {
       "name": "Loupe.dmg",
-      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.5.0/Loupe.dmg",
-      "size": 172842763
+      "browser_download_url": "https://github.com/vlbo/loupe-dist/releases/download/v0.6.0/Loupe.dmg",
+      "size": 169568340
     }
   ]
 }
